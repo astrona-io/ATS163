@@ -1,0 +1,155 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats163-010-01
+course_id: ATS163
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Config Files And Environment Variables
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats163-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Set an environment variable for the programs a shell starts.
+  source_readings:
+  - sections/section-010/module-10/course-010-environment-variables.md
+  prompt: You run `PROBE_STATION=bridge` on its own line and then `./report.sh`. The script prints an
+    empty station. Why?
+  options:
+  - id: a
+    text: The script must be run with `sh`.
+    explanation: How you start the script does not matter here.
+  - id: b
+    text: Variable names must be lower case.
+    explanation: Upper case is the convention for environment variables.
+  - id: c
+    text: The assignment made a shell variable, which programs do not see; it needs `export`.
+    explanation: Correct. `export` puts it into the environment of the programs the shell starts.
+  - id: d
+    text: The value needs quotes.
+    explanation: '`bridge` has no spaces, so quotes change nothing.'
+  correct_option: c
+  explanation: A plain assignment creates a shell variable. `export` makes it an environment variable
+    that programs receive.
+- id: ats163-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Set a variable for one command only.
+  source_readings:
+  - sections/section-010/module-10/course-010-environment-variables.md
+  prompt: Which command runs `report.sh` with `PROBE_PORT` set to 7070 without changing the shell?
+  options:
+  - id: a
+    text: '`PROBE_PORT=7070 ./report.sh`'
+    explanation: Correct. An assignment in front of a command applies to that command only.
+  - id: b
+    text: '`export PROBE_PORT=7070 ./report.sh`'
+    explanation: '`export` changes the shell and does not run the script.'
+  - id: c
+    text: '`./report.sh PROBE_PORT=7070`'
+    explanation: That passes the text as an argument, not as a variable.
+  - id: d
+    text: '`PROBE_PORT = 7070 ./report.sh`'
+    explanation: With spaces, the shell tries to run a command called `PROBE_PORT`.
+  correct_option: a
+  explanation: '`NAME=value command` sets the variable in the environment of that one command.'
+- id: ats163-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between a configuration file and an environment variable.
+  source_readings:
+  - sections/section-010/module-10/course-020-files-or-variables.md
+  prompt: Which setting fits an environment variable better than a configuration file?
+  options:
+  - id: a
+    text: A list of ten sensors with a comment for each.
+    explanation: Lists and comments fit a file.
+  - id: b
+    text: Settings that are the same on every machine.
+    explanation: Those fit a reviewed file in version control.
+  - id: c
+    text: A nested mapping of engine settings.
+    explanation: A variable holds one line of text, not structure.
+  - id: d
+    text: The access token for a database, which differs per machine.
+    explanation: Correct. A secret that changes per place belongs in the environment, not in the project
+      files.
+  correct_option: d
+  explanation: Variables fit the few values that change from place to place, and secrets. Files fit structure.
+- id: ats163-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Load a .env file into the environment.
+  source_readings:
+  - sections/section-010/module-10/course-030-the-env-file.md
+  prompt: Which commands load `.env` so that `./report.sh` sees its variables?
+  options:
+  - id: a
+    text: '`cat .env` and then `./report.sh`'
+    explanation: '`cat` only prints the file.'
+  - id: b
+    text: '`set -a`, `. ./.env`, `set +a`'
+    explanation: Correct. `set -a` exports every variable assigned while the file is read.
+  - id: c
+    text: '`. ./.env` alone'
+    explanation: That creates shell variables only; programs do not see them.
+  - id: d
+    text: '`export .env`'
+    explanation: '`export` takes variable names, not a file.'
+  correct_option: b
+  explanation: '`set -a` marks every assignment for export, so the lines of `.env` become environment
+    variables.'
+- id: ats163-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Keep secrets out of version control.
+  source_readings:
+  - sections/section-010/module-10/course-040-keep-secrets-out-of-version-control.md
+  prompt: A project has `.env` with a token and `.env.example` with empty values. Which `.gitignore` line
+    is right?
+  options:
+  - id: a
+    text: '`.env*`'
+    explanation: That also skips `.env.example`, which the team needs.
+  - id: b
+    text: '`.env.example`'
+    explanation: That skips the safe file and commits the secret.
+  - id: c
+    text: '`.env`'
+    explanation: Correct. It skips only the file with the secret.
+  - id: d
+    text: '`*.example`'
+    explanation: That skips the example and leaves `.env` tracked.
+  correct_option: c
+  explanation: Skip `.env` and keep `.env.example` in version control so others know which variables to
+    set.
+- id: ats163-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Respond to a committed secret.
+  source_readings:
+  - sections/section-010/module-10/course-040-keep-secrets-out-of-version-control.md
+  prompt: You committed `.env` with a real token last week. What must you do?
+  options:
+  - id: a
+    text: Replace the token at the service that issued it, then add `.env` to `.gitignore`.
+    explanation: Correct. The old commit still holds the token, so it is no longer secret.
+  - id: b
+    text: Delete `.env` in a new commit; that removes the token.
+    explanation: The earlier commit still holds the token.
+  - id: c
+    text: Rename `.env` to `.env.old`.
+    explanation: The token is still in the history and in the renamed file.
+  - id: d
+    text: Nothing, because the project is private.
+    explanation: Anyone with access to the project can read the history.
+  correct_option: a
+  explanation: A secret in the history is known. Create a new one, turn off the old one, and ignore the
+    file from now on.

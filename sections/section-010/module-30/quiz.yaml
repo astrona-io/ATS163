@@ -1,0 +1,195 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats163-010-03
+course_id: ATS163
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Templating Preview
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats163-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why copying manifests per environment causes problems.
+  source_readings:
+  - sections/section-010/module-30/course-010-one-app-many-places.md
+  prompt: A team keeps `relay-test.yaml` and `relay-prod.yaml` as full copies. What goes wrong over time?
+  options:
+  - id: a
+    text: Kubernetes rejects two files with the same Deployment name.
+    explanation: Each file goes to its own environment.
+  - id: b
+    text: The copies drift apart, and nobody knows which differences are on purpose.
+    explanation: Correct. A change made to one copy is easily missed in the other.
+  - id: c
+    text: YAML files cannot be longer than a hundred lines.
+    explanation: YAML has no such limit.
+  - id: d
+    text: Copies use more memory in the cluster.
+    explanation: The cluster stores the objects, not your files.
+  correct_option: b
+  explanation: Writing the shared part once avoids copies that drift apart.
+- id: ats163-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the two ideas behind Helm and Kustomize.
+  source_readings:
+  - sections/section-010/module-30/course-010-one-app-many-places.md
+  prompt: Which pair matches each tool to its idea?
+  options:
+  - id: a
+    text: 'Helm: a template filled with values. Kustomize: a base changed by an overlay.'
+    explanation: Correct.
+  - id: b
+    text: 'Helm: a base changed by an overlay. Kustomize: a template filled with values.'
+    explanation: The two are swapped.
+  - id: c
+    text: Both fill templates with values.
+    explanation: Kustomize has no templates.
+  - id: d
+    text: Both copy the manifest once per environment.
+    explanation: Both exist to avoid copies.
+  correct_option: a
+  explanation: Helm uses templates and values; Kustomize uses bases and overlays.
+- id: ats163-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a gap in a Helm template.
+  source_readings:
+  - sections/section-010/module-30/course-020-helm-values-and-templates.md
+  prompt: 'A template has `replicas: {{ .Values.replicas }}`. Where does the number come from?'
+  options:
+  - id: a
+    text: From the cluster, which counts the running containers.
+    explanation: The cluster does not fill templates.
+  - id: b
+    text: From an environment variable called `REPLICAS`.
+    explanation: Helm reads values files, not this variable.
+  - id: c
+    text: From the `replicas` key of the values, such as `values.yaml`.
+    explanation: Correct. `.Values.replicas` is that key.
+  - id: d
+    text: From the `replicas.yaml` patch file.
+    explanation: Patches belong to Kustomize.
+  correct_option: c
+  explanation: '`.Values.key` reads a key from the merged values.'
+- id: ats163-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a second values file changes the defaults.
+  source_readings:
+  - sections/section-010/module-30/course-020-helm-values-and-templates.md
+  prompt: '`values.yaml` has `replicas: 1` and `image.tag: "1.4"`. `values-prod.yaml` has only `replicas:
+    3`. Which values does Helm use with `-f values-prod.yaml`?'
+  options:
+  - id: a
+    text: '`replicas: 3` and no image tag.'
+    explanation: Keys missing from the second file keep their defaults.
+  - id: b
+    text: '`replicas: 1` and tag `1.4`; `-f` adds nothing.'
+    explanation: The second file replaces the keys it sets.
+  - id: c
+    text: Helm stops with an error because the image is missing.
+    explanation: The image comes from `values.yaml`.
+  - id: d
+    text: '`replicas: 3` and tag `1.4`.'
+    explanation: Correct. Only the keys in the second file change.
+  correct_option: d
+  explanation: A later values file replaces only the keys it sets; nested mappings merge key by key.
+- id: ats163-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why a Helm template is not valid YAML.
+  source_readings:
+  - sections/section-010/module-30/course-020-helm-values-and-templates.md
+  prompt: Why does `yq '.spec.replicas'` print nonsense for a Helm template?
+  options:
+  - id: a
+    text: The template is text with `{{ }}` gaps; YAML reads `{{` as flow mappings.
+    explanation: Correct. Only the rendered output is a manifest.
+  - id: b
+    text: yq cannot read files in a folder called `templates`.
+    explanation: The folder name does not matter.
+  - id: c
+    text: The template is JSON.
+    explanation: It is neither JSON nor YAML until rendered.
+  - id: d
+    text: yq needs the `-p helm` option.
+    explanation: yq has no such input format.
+  correct_option: a
+  explanation: Helm templates are text with gaps; they become YAML after rendering.
+- id: ats163-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe a Kustomize base.
+  source_readings:
+  - sections/section-010/module-30/course-030-kustomize-bases-and-overlays.md
+  prompt: Which statement about a Kustomize base is true?
+  options:
+  - id: a
+    text: It must contain `{{ }}` gaps for every setting.
+    explanation: A base has no gaps.
+  - id: b
+    text: It only works together with Helm.
+    explanation: Kustomize works on its own and in `kubectl apply -k`.
+  - id: c
+    text: It is plain, complete YAML that every YAML tool can read.
+    explanation: Correct.
+  - id: d
+    text: It lists only the differences for one environment.
+    explanation: That is an overlay.
+  correct_option: c
+  explanation: A base is a complete set of plain manifests listed in `kustomization.yaml`.
+- id: ats163-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a Kustomize overlay.
+  source_readings:
+  - sections/section-010/module-30/course-030-kustomize-bases-and-overlays.md
+  prompt: 'An overlay has `resources: [../../base]` and `patches: [{path: replicas.yaml}]`, where the
+    patch sets `spec.replicas: 3` for the Deployment `relay`. What does the output contain?'
+  options:
+  - id: a
+    text: Only the patch, a Deployment with three replicas and nothing else.
+    explanation: The patch is merged into the base.
+  - id: b
+    text: 'The base Deployment with `replicas: 3` and every other field unchanged.'
+    explanation: Correct.
+  - id: c
+    text: Two Deployments named `relay`.
+    explanation: The patch changes the existing object.
+  - id: d
+    text: The base unchanged, because patches need Helm.
+    explanation: Patches are a Kustomize feature.
+  correct_option: b
+  explanation: An overlay takes the base and merges each patch into the object it names.
+- id: ats163-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose between values and overlays.
+  source_readings:
+  - sections/section-010/module-30/course-030-kustomize-bases-and-overlays.md
+  prompt: You install a public application with its Helm chart and need to change a field the chart does
+    not offer as a value. What is true?
+  options:
+  - id: a
+    text: Any field can be set with `-f` and a values file.
+    explanation: Only the keys the templates use have an effect.
+  - id: b
+    text: Helm templates allow any field to be patched.
+    explanation: Helm fills gaps; it does not patch.
+  - id: c
+    text: The field cannot be changed by any tool.
+    explanation: An overlay or an edited chart can change it.
+  - id: d
+    text: With Helm you can change only what the chart makes a value; a patch can change any field.
+    explanation: Correct.
+  correct_option: d
+  explanation: Values are limited to what the chart exposes; overlays can patch any field.
