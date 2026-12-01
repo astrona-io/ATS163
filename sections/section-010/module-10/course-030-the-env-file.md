@@ -118,7 +118,7 @@ unset PROBE_STATION PROBE_PORT
 Sending the probe report to  on port 
 ```
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Docker Compose reads a file called `.env` in the project folder on its own, and uses its variables in `compose.yaml`. `docker run --env-file .env` and `podman run --env-file .env` pass every variable in the file into a container. In each case, the `.env` file is how one project folder gets the settings for one machine.
 

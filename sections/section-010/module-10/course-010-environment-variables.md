@@ -149,7 +149,7 @@ Sending the probe report to  on port
 
 Variables you set with `export` live only in this shell. When you close the terminal, they are gone, and a new terminal starts without them.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Container tools pass settings to a container as environment variables. `docker run -e PROBE_STATION=bridge` and `podman run -e PROBE_STATION=bridge` set a variable inside the container, and a Kubernetes manifest lists variables under `env:` for each container. The program inside reads them exactly the way `report.sh` does.
 

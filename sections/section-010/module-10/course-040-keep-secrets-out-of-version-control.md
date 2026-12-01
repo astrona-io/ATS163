@@ -77,7 +77,7 @@ To remove what you made on this page, delete the two new files and take the toke
 rm .gitignore .env.example
 ```
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Container and Kubernetes projects keep a lot of configuration in version control, and tools such as Argo CD deploy straight from it. Secrets therefore travel a separate way: as environment variables set on the machine, as Kubernetes Secrets, or from a secret store. The `.gitignore` and `.env.example` pattern is the first step of that habit.
 

@@ -60,7 +60,7 @@ Use the place that fits the setting:
 
 Many programs combine both. They read their full configuration from a file, and an environment variable **overrides** (replaces) one value of it when it is set. That way the file holds a sensible default and the variable changes only what must change.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 The same split runs through Kubernetes. A **ConfigMap** holds settings and a **Secret** holds secret values, and a manifest can hand both to a container as files or as environment variables. Container images follow the rule too: one image, many environments, with the differences passed in as variables.
 
