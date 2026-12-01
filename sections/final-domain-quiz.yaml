@@ -1,0 +1,235 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats163-final
+course_id: ATS163
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats163-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read an environment variable in a script.
+  source_readings:
+  - sections/section-010/module-10/course-010-environment-variables.md
+  prompt: A script uses `$PROBE_PORT`, but the variable is not set. What happens?
+  options:
+  - id: a
+    text: The script stops with an error.
+    explanation: The shell gives no error for an unset variable.
+  - id: b
+    text: The value is empty text.
+    explanation: Correct. An unset variable reads as empty.
+  - id: c
+    text: The value is 0.
+    explanation: Variables are text; unset means empty.
+  - id: d
+    text: The shell asks for a value.
+    explanation: The shell does not prompt.
+  correct_option: b
+  explanation: An unset variable expands to empty text without an error.
+- id: ats163-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between a configuration file and an environment variable.
+  source_readings:
+  - sections/section-010/module-10/course-020-files-or-variables.md
+  prompt: Which setting belongs in a configuration file in version control?
+  options:
+  - id: a
+    text: A database password.
+    explanation: Secrets stay out of version control.
+  - id: b
+    text: The port that differs on every machine.
+    explanation: A value that changes per place fits a variable.
+  - id: c
+    text: A list of sensors, with a comment for each, that is the same everywhere.
+    explanation: Correct. Structure that is the same everywhere fits a file.
+  - id: d
+    text: A token for an outside service.
+    explanation: Secrets stay out of version control.
+  correct_option: c
+  explanation: Files for structure that stays the same; variables for what changes and for secrets.
+- id: ats163-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write a valid .env file.
+  source_readings:
+  - sections/section-010/module-10/course-030-the-env-file.md
+  prompt: Which `.env` line loads correctly with `set -a` and `. ./.env`?
+  options:
+  - id: a
+    text: '`PROBE_PORT=9090`'
+    explanation: Correct.
+  - id: b
+    text: '`PROBE_PORT = 9090`'
+    explanation: With spaces, the shell runs a command called `PROBE_PORT`.
+  - id: c
+    text: '`PROBE_PORT: 9090`'
+    explanation: That is YAML, not a `.env` line.
+  - id: d
+    text: '`$PROBE_PORT=9090`'
+    explanation: The name has no `$` when you assign it.
+  correct_option: a
+  explanation: One `NAME=value` per line, no spaces around `=`.
+- id: ats163-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Keep secrets out of version control.
+  source_readings:
+  - sections/section-010/module-10/course-040-keep-secrets-out-of-version-control.md
+  prompt: What does a `.env.example` file hold?
+  options:
+  - id: a
+    text: A copy of `.env` with the real values.
+    explanation: That would commit the secrets.
+  - id: b
+    text: The `.gitignore` patterns.
+    explanation: Those live in `.gitignore`.
+  - id: c
+    text: A script that loads `.env`.
+    explanation: It is a list of names, not a script.
+  - id: d
+    text: The names of the variables with empty values, for others to fill in.
+    explanation: Correct.
+  correct_option: d
+  explanation: '`.env.example` shares the names, never the secret values.'
+- id: ats163-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the ports of a Compose service.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-compose-file.md
+  prompt: 'A Compose service has `ports: ["9090:80"]`. Which port do you open in a browser on the machine?'
+  options:
+  - id: a
+    text: '80'
+    explanation: That is the port inside the container.
+  - id: b
+    text: '9090'
+    explanation: Correct. The first number is the host port.
+  - id: c
+    text: '9170'
+    explanation: The numbers are not added.
+  - id: d
+    text: None; Compose ports are internal only.
+    explanation: '`ports` publishes the port on the host.'
+  correct_option: b
+  explanation: Compose port entries are `HOST:CONTAINER`.
+- id: ats163-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read an INI-style Quadlet file.
+  source_readings:
+  - sections/section-010/module-20/course-020-the-quadlet-file.md
+  prompt: How do you list every variable that a Quadlet file `app.container` sets?
+  options:
+  - id: a
+    text: '`yq -p ini ''.Container.Environment'' app.container`'
+    explanation: That keeps only the last `Environment=` line.
+  - id: b
+    text: '`yq ''.environment'' app.container`'
+    explanation: The file is not YAML.
+  - id: c
+    text: '`grep ''^Environment='' app.container`'
+    explanation: Correct. Each line sets one variable.
+  - id: d
+    text: '`cat app.container | jq .Environment`'
+    explanation: The file is not JSON.
+  correct_option: c
+  explanation: Repeated keys are normal in Quadlet files; read them with `grep`.
+- id: ats163-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pick one object from a multi-document manifest.
+  source_readings:
+  - sections/section-010/module-20/course-030-the-kubernetes-manifest.md
+  prompt: A manifest holds a ConfigMap, a Deployment and a Service. Which command prints the ports of
+    the Service?
+  options:
+  - id: a
+    text: '`yq ''select(.kind == "Service") | .spec.ports'' app.yaml`'
+    explanation: Correct.
+  - id: b
+    text: '`yq ''.spec.ports'' app.yaml`'
+    explanation: That runs on all three documents.
+  - id: c
+    text: '`yq ''.Service.spec.ports'' app.yaml`'
+    explanation: '`kind` is a value, not a top-level key.'
+  - id: d
+    text: '`grep Service app.yaml`'
+    explanation: That prints only the matching lines.
+  correct_option: a
+  explanation: '`select(.kind == "...")` keeps the documents of one kind.'
+- id: ats163-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Follow a ConfigMap to the value a container gets.
+  source_readings:
+  - sections/section-010/module-20/course-030-the-kubernetes-manifest.md
+  prompt: 'A container has `envFrom: [{configMapRef: {name: settings}}]`. Where do you find the value
+    of its variables?'
+  options:
+  - id: a
+    text: Under `env` in the same container.
+    explanation: There is no `env` here.
+  - id: b
+    text: In the `.env` file next to the manifest.
+    explanation: Kubernetes does not read `.env` files.
+  - id: c
+    text: In the Service.
+    explanation: A Service has no environment.
+  - id: d
+    text: In the `data` of the ConfigMap named `settings`.
+    explanation: Correct.
+  correct_option: d
+  explanation: '`envFrom` loads every entry of the named ConfigMap as a variable.'
+- id: ats163-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the two ideas behind Helm and Kustomize.
+  source_readings:
+  - sections/section-010/module-30/course-010-one-app-many-places.md
+  prompt: Which tool builds manifests by merging patches into a plain, complete base?
+  options:
+  - id: a
+    text: Helm
+    explanation: Helm fills template gaps with values.
+  - id: b
+    text: Kustomize
+    explanation: Correct.
+  - id: c
+    text: Docker Compose
+    explanation: Compose does not build Kubernetes manifests.
+  - id: d
+    text: Quadlet
+    explanation: Quadlet writes systemd services.
+  correct_option: b
+  explanation: Kustomize patches a base with overlays; Helm fills templates with values.
+- id: ats163-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a second values file changes the defaults.
+  source_readings:
+  - sections/section-010/module-30/course-020-helm-values-and-templates.md
+  prompt: Why does `values-prod.yaml` hold only a few keys?
+  options:
+  - id: a
+    text: Helm cannot read long files.
+    explanation: Helm has no such limit.
+  - id: b
+    text: The other keys are set in the template.
+    explanation: The template has gaps, not values.
+  - id: c
+    text: Helm reads `values.yaml` first, and the second file replaces only the keys it sets.
+    explanation: Correct.
+  - id: d
+    text: Production needs fewer settings.
+    explanation: It needs the same settings; most come from the defaults.
+  correct_option: c
+  explanation: A later values file is merged over the defaults.

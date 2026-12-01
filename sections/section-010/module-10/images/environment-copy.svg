@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-labelledby="title desc">
+<title id="title">A program gets a copy of the environment</title>
+<desc id="desc">On the left, the shell holds a shell variable station=bridge and an environment with HOME and the exported PROBE_PORT=8080. An arrow labelled starts goes to report.sh on the right, which gets a copy of the environment only: HOME and PROBE_PORT, but not the shell variable.</desc>
+<rect x="0" y="0" width="760" height="260" rx="12" fill="#f8fafc"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#1f2937">
+  <rect x="20" y="20" width="300" height="220" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="35" y="45" font-weight="bold">shell (sh)</text>
+  <rect x="35" y="60" width="270" height="50" rx="6" fill="#fde68a" stroke="#334155"/>
+  <text x="45" y="80" font-family="system-ui, sans-serif" font-size="13" fill="#475569">shell variable</text>
+  <text x="45" y="100">PROBE_STATION=bridge</text>
+  <rect x="35" y="125" width="270" height="100" rx="6" fill="#dcfce7" stroke="#334155"/>
+  <text x="45" y="145" font-family="system-ui, sans-serif" font-size="13" fill="#475569">environment</text>
+  <text x="45" y="170">HOME=/home/student</text>
+  <text x="45" y="195">PROBE_PORT=8080</text>
+  <text x="45" y="215" font-family="system-ui, sans-serif" font-size="13" fill="#475569">(set with export)</text>
+  <path d="M310 175 L500 175" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M500 175 L488 168 L488 182 Z" fill="#334155"/>
+  <text x="405" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#475569">starts ./report.sh</text>
+  <text x="405" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#475569">copies the environment</text>
+  <rect x="510" y="20" width="230" height="220" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="525" y="45" font-weight="bold">report.sh</text>
+  <rect x="525" y="125" width="200" height="100" rx="6" fill="#dcfce7" stroke="#334155"/>
+  <text x="535" y="145" font-family="system-ui, sans-serif" font-size="13" fill="#475569">environment (copy)</text>
+  <text x="535" y="170">HOME=/home/student</text>
+  <text x="535" y="195">PROBE_PORT=8080</text>
+  <text x="525" y="85" font-family="system-ui, sans-serif" font-size="13" fill="#475569">PROBE_STATION is empty here</text>
+</g>
+</svg>
