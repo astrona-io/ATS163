@@ -113,7 +113,7 @@ modules:
     difficulty: beginner
     estimated_duration: 15m
     topic: reading-real-configs
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find images, ports, volumes and environment settings in a Compose file, a Quadlet .container
       file and a multi-document Kubernetes manifest.
