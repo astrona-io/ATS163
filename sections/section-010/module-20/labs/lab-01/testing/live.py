@@ -24,10 +24,10 @@ EXPECTED = {
 
 
 def answer(value):
-    """An answer as text; a list with one item counts as that item."""
-    if isinstance(value, list) and len(value) == 1:
-        value = value[0]
-    return None if value is None else str(value).strip()
+    """An answer as text. Each answer is one value, so a list or mapping is wrong."""
+    if value is None or isinstance(value, (list, dict)):
+        return None
+    return str(value).strip()
 
 
 def check_answers(group):
@@ -35,6 +35,9 @@ def check_answers(group):
     assert isinstance(answers, dict), 'answers.yaml must be a mapping with compose, quadlet and kubernetes'
     section = answers.get(group)
     assert isinstance(section, dict), 'answers.yaml has no mapping under ' + group
+    lists = [key for key in EXPECTED[group] if isinstance(section.get(key), (list, dict))]
+    assert not lists, ('write one value, not a list, for these answers under ' + group + ': '
+                       + ', '.join(lists))
     wrong = [key for key, value in EXPECTED[group].items()
              if answer(section.get(key)) != value]
     assert not wrong, 'these answers under ' + group + ' are missing or not right: ' + ', '.join(wrong)

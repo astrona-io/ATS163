@@ -12,6 +12,10 @@ The check message names the keys whose answers are wrong. It never shows the rig
 
 `beacon_host_port: 9443:443` or `host_port: 10443:443` is the mapping, not the port. The host port is the number before the colon.
 
+## A list instead of one value
+
+`depends_on` in `compose.yaml` is a list, so copying it gives `beacon_depends_on: [db]` or a `- db` line. The question asks for one value: write `beacon_depends_on: db`. The check says which keys hold a list.
+
 ## The port of the wrong service
 
 `compose.yaml` has three services. `web` publishes `8080`; the question asks about `beacon`. Query `.services.beacon` only.
